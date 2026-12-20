@@ -27,7 +27,7 @@ data class LanguageOption(val name: String, val code: String, val nativeName: St
 val LANGUAGES = listOf(
     LanguageOption("English", "en", "English"),
     LanguageOption("Chinese", "zh", "简体中文"),
-    LanguageOption("Arabic", "ar", "العربية")
+    LanguageOption("Arabic", "ar", "العربية"),
     LanguageOption("Russian", "ru", "Русский")
 )
 
