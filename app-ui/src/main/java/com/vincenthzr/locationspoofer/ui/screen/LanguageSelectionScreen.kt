@@ -28,6 +28,7 @@ val LANGUAGES = listOf(
     LanguageOption("English", "en", "English"),
     LanguageOption("Chinese", "zh", "简体中文"),
     LanguageOption("Arabic", "ar", "العربية")
+    LanguageOption("Russian", "ru", "Русский")
 )
 
 @Composable
@@ -39,6 +40,7 @@ fun LanguageSelectionScreen(viewModel: MainViewModel) {
     val defaultLang = when {
         systemLocale.startsWith("zh") -> "zh"
         systemLocale.startsWith("ar") -> "ar"
+        systemLocale.startsWith("ru") -> "ru"
         else -> "en"
     }
 
@@ -73,7 +75,7 @@ fun LanguageSelectionScreen(viewModel: MainViewModel) {
             }
 
             Text(
-                text = "Select Language / 选择语言 / اختر اللغة",
+                text = "Select Language / 选择语言 / اختر اللغة / Выберите язык",
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onBackground
@@ -113,6 +115,7 @@ fun LanguageSelectionScreen(viewModel: MainViewModel) {
                     text = when (selectedLang) {
                         "zh" -> "确定"
                         "ar" -> "موافق"
+                        "ru" -> "Подтвердить"
                         else -> "Confirm"
                     },
                     fontWeight = FontWeight.Bold,
