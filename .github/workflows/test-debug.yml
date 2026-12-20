@@ -1,7 +1,14 @@
 name: Test Debug APK
+run-name: Test Debug APK (${{ inputs.branch }})
 
 on:
   workflow_dispatch:
+    inputs:
+      branch:
+        description: 'Branch for compile'
+        required: true
+        default: 'Russian-translation'
+        type: string
 
 permissions:
   contents: write
@@ -10,10 +17,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout translation branch
+      - name: Checkout target branch
         uses: actions/checkout@v4
         with:
-          ref: Russian-translation
+          ref: ${{ inputs.branch }}
 
       - name: Checkout main (for keystore)
         uses: actions/checkout@v4
