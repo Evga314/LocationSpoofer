@@ -3,18 +3,63 @@ name: Test Debug APK
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout translation branch
+        uses: actions/checkout@v4
+        with:
+          ref: Russian-translation
+
+      - name: Checkout main (for keystore)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: _key
+
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
           cache: 'gradle'
+
+      - name: Create test-debug keystore once
+        run: |
+          if [ ! -f _key/.github/test-debug.jks ]; then
+            keytool -genkeypair \
+              -keystore _key/.github/test-debug.jks \
+              -alias test-debug \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass 123456 -keypass 123456 \
+              -dname "CN=test-debug"
+            cd _key
+            git config user.name "github-actions"
+            git config user.email "actions@github.com"
+            git add -f .github/test-debug.jks
+            git commit -m "Add test-debug keystore"
+            git push origin HEAD:main
+          fi
+
       - run: chmod +x ./gradlew
       - run: ./gradlew --no-daemon :app:assembleScopedDebug :app:assembleGlobalDebug
+
+      - name: Sign APKs
+        run: |
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
+          find app/build/outputs/apk -path "*/debug/*.apk" | while read -r apk; do
+            "$APKSIGNER" sign \
+              --v4-signing-enabled false \
+              --ks _key/.github/test-debug.jks \
+              --ks-pass pass:123456 \
+              --key-pass pass:123456 \
+              --ks-key-alias test-debug \
+              "$apk"
+          done
+
       - uses: actions/upload-artifact@v4
         with:
           name: debug-apks
