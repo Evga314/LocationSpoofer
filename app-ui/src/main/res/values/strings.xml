@@ -161,6 +161,8 @@
     <string name="custom_amap_key_hint">输入您申请的高德地图 Key</string>
     <string name="custom_baidu_key">自定义百度 API 密钥</string>
     <string name="custom_baidu_key_hint">输入您的百度地图密钥...</string>
+    <string name="custom_baidu_style_id">个性化地图</string>
+    <string name="custom_baidu_style_id_hint">输入您发布的百度地图样式ID</string>
     <string name="custom_google_key">自定义谷歌 API 密钥</string>
     <string name="custom_google_key_hint">输入您的谷歌地图密钥...</string>
     <string name="google_key_required_hint">使用谷歌地图需先在设置中配置个人 Google API 密钥</string>
@@ -175,6 +177,7 @@
     <string name="waiting_gps_signal">系统未缓存位置，正在等待GPS信号(室内可能极慢或无信号)</string>
     <string name="native_location_success">原生定位成功！</string>
     <string name="location_permission_denied">未授予精准定位权限，无法获取位置</string>
+    <string name="location_service_unavailable">位置服务不可用，请打开系统定位开关</string>
     <string name="disable_continuous_scan_first">请先关闭“大面积扫街模式”再开启模拟定位</string>
     <string name="disable_continuous_scan_route_first">请先关闭“大面积扫街模式”再开启路线模拟</string>
     <string name="stop_spoofing_before_scan">请先停止模拟定位再开启扫街模式</string>
